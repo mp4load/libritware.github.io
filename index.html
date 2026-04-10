@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibritWare | Приватная модификация 1.21.4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --main-red: #ff1e1e;
+            --dark-red: #8b0000;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --card-bg: #151515;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Анимация частиц на фоне */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,30,30,0.15) 0%, rgba(10,10,10,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Навигация */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(10, 10, 10, 0.9);
+            border-bottom: 1px solid rgba(255, 30, 30, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--main-red);
+        }
+
+        .logo span {
+            color: var(--main-red);
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--main-red);
+            text-shadow: 0 0 8px var(--main-red);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--dark-red), var(--main-red));
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 30, 30, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 30, 30, 0.7);
+        }
+
+        /* Главный экран */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 80vh;
+        }
+
+        .hero img {
+            width: 200px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Преимущества */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 50px 10%;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--main-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 30, 30, 0.1);
+        }
+
+        .feature-card h3 {
+            color: var(--main-red);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* Тарифы */
+        .pricing-section {
+            text-align: center;
+            padding: 80px 10%;
+        }
+
+        .pricing-section h2 {
+            font-size: 40px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            width: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .price-card.popular {
+            border-color: var(--main-red);
+            box-shadow: 0 0 30px rgba(255, 30, 30, 0.2);
+            transform: scale(1.05);
+        }
+
+        .price-card.popular::before {
+            content: 'ХИТ ПРОДАЖ';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--main-red);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 45px;
+            font-weight: 900;
+            color: var(--main-red);
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 20px;
+            color: var(--text-gray);
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+            color: var(--text-gray);
+        }
+
+        .price-card ul li {
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        .price-card .btn {
+            width: 100%;
+        }
+
+        /* Подвал для модерации */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--main-red);
+            text-decoration: none;
+        }
+
+        /* Модальные окна */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            width: 400px;
+            border: 1px solid var(--main-red);
+            box-shadow: 0 0 30px rgba(255,30,30,0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .modal-content input:focus {
+            border-color: var(--main-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo">Librit<span>Ware</span></div>
+        <div class="nav-links">
+            <a href="#features">Особенности</a>
+            <a href="#pricing">Тарифы</a>
+        </div>
+        <button class="btn" onclick="openModal('regModal')">Личный кабинет</button>
+    </header>
+
+    <section class="hero">
+        <img src="logo.png" alt="LibritWare Logo" onerror="this.style.display='none'">
+        <h1>Доминируй на серверах с Librit</h1>
+        <p>Лучшая приватная модификация для Minecraft 1.21.4. Идеальная оптимизация, уникальные модули и полная безопасность на популярных проектах.</p>
+        <button class="btn" style="font-size: 18px; padding: 15px 40px;" onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})">Выбрать тариф</button>
+    </section>
+
+    <section id="features" class="features">
+        <div class="feature-card">
+            <h3>Умные ротации</h3>
+            <p>Продвинутая боевая система. Модуль Legit Snap и плавные ротации гарантируют идеальное наведение без лишних подозрений.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Bypass FunTime</h3>
+            <p>Регулярные обновления под актуальные анти-читы. Наша модификация создана для безопасной игры на Фантайм и других серверах.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Версия 1.21.4</h3>
+            <p>Нативная поддержка последних версий Minecraft. Идеально работает в связке с серверным плагином ViaVersion.</p>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+        <h2>Тарифы</h2>
+        <div class="pricing-cards">
+            
+            <div class="price-card">
+                <h3>30 Дней</h3>
+                <div class="price">250 <span>₽</span></div>
+                <ul>
+                    <li>✓ Доступ ко всем функциям</li>
+                    <li>✓ Автоматическая выдача</li>
+                    <li>✓ Поддержка 24/7</li>
+                    <li>✓ Уникальные конфиги</li>
+                </ul>
+                <button class="btn" onclick="openModal('buyModal')">Приобрести</button>
+            </div>
+
+            <div class="price-card popular">
+                <h3>1 Год</h3>
+                <div class="price">499 <span>₽</span></div>
+                <ul>
+                    <li>✓ Всё из тарифа на 30 дней</li>
+                    <li>✓ Приоритетная поддержка</li>
+                    <li>✓ Ранний доступ к обновлениям</li>
+                    <li>✓ Экономия 80%</li>
+                </ul>
+                <button class="btn" onclick="openModal('buyModal')">Приобрести</button>
+            </div>
+
+            <div class="price-card">
+                <h3>Навсегда</h3>
+                <div class="price">799 <span>₽</span></div>
+                <ul>
+                    <li>✓ LifeTime подписка</li>
+                    <li>✓ Эксклюзивная роль в Discord/TG</li>
+                    <li>✓ Персональные настройки</li>
+                    <li>✓ Защита от повышения цен</li>
+                </ul>
+                <button class="btn" onclick="openModal('buyModal')">Приобрести</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>LibritWare © 2026. Программное обеспечение предназначено для ознакомления и тестирования.</p>
+        <p>Пользовательское соглашение | Техническая поддержка: <a href="#">support@libritware.com</a></p>
+    </footer>
+
+    <div id="regModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('regModal')">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--main-red);">Авторизация</h2>
+            <input type="text" placeholder="Логин">
+            <input type="password" placeholder="Пароль">
+            <button class="btn" style="width: 100%; margin-top: 10px;">Войти / Создать аккаунт</button>
+            <p style="margin-top: 15px; font-size: 12px; color: var(--text-gray);">Временно недоступно. Перейдите к покупке.</p>
+        </div>
+    </div>
+
+    <div id="buyModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('buyModal')">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--main-red);">Оформление заказа</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-gray);">Для продолжения оплаты вы будете перенаправлены на защищенный шлюз Enot.io</p>
+            <input type="email" placeholder="Ваш Email (для чека)">
+            <input type="text" placeholder="Ваш никнейм">
+            <button class="btn" style="width: 100%; margin-top: 10px;" onclick="alert('Тут будет переход на ссылку оплаты Enot!')">Перейти к оплате</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Закрытие при клике вне окна
+        window.onclick = function(event) {
+            if (event.target.className === 'modal-overlay') {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
